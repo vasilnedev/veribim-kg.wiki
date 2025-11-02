@@ -16,14 +16,20 @@ Welcome to the official wiki for the VeriBIM-KG project. This project aims to bu
 
 The development is planned in four distinct phases to ensure a structured and modular approach.
 
+---
+
 ## Project Vision & Goals
 
-The primary goal of VeriBIM-KG is to bridge the gap between unstructured project documentation (like PDF specs) and structured BIM data (IFC models). By creating a unified Knowledge Graph, the system will:
+The primary goal of VeriBIM-KG is to bridge the gap between unstructured project documentation (like PDF specs) and structured BIM data (IFC models). By creating a unified knowledge graph, the system will:
 
 *   **Automate Compliance Checking:** Automatically verify that a BIM model adheres to the technical requirements outlined in project documentation.
 *   **Enable Intelligent Querying:** Allow users to ask complex, natural language questions about the project (e.g., "Are all the doors on the second floor fire-rated as required?").
 *   **Provide Contextual Reasoning:** Use LLMs to reason over the connected data, providing explanations, identifying conflicts, and suggesting resolutions.
-*   **Create a Single Source of Truth:** Unify BIM data and project requirements into an interconnected Knowledge Graph, breaking down data silos.
+*   **Create a Single Source of Truth:** Unify BIM data and project requirements into an interconnected knowledge graph, breaking down data silos.
+
+For a deeper dive into the motivation and technical foundation behind this project, please see the blog post: **[VeriBIM: Towards a Verified BIM Knowledge Graph](https://nedev.digital/blog/posts/veribim-dev)** on [nedev.digital/blog](https://nedev.digital/blog).
+
+---
 
 ## Development Phases
 
@@ -31,43 +37,43 @@ The project development is organized into four main phases.
 
 ### Phase 1: Core Infrastructure
 *Focus: Establishing the foundational, containerized platform.*
-- [x] **Define system architecture.**
-- [ ] **Deploy base data layer (Neo4j, MinIO).**
+- **Define system architecture.**
+- **Deploy base data layer (Neo4j, MinIO).**
     - Set up Neo4j container as the central graph database.
     - Deploy MinIO container for secure file storage of PDFs and IFCs.
-- [ ] **Implement Apache Tika microservice.**
+- **Implement Apache Tika microservice.**
     - Containerize Apache Tika for PDF text and metadata extraction.
-- [ ] **Develop and deploy the Base App API Gateway.**
+- **Develop and deploy the Base App API Gateway.**
     - Build the reverse proxy/API gateway to manage routing and access for all future services.
 
 *(Link to detailed Phase 1 tasks and milestones)*
 
 ### Phase 2: Pipeline Implementation
 *Focus: Building the core data ingestion engines.*
-- [ ] **Implement core PDF-to-KG pipeline.**
+- **Implement core PDF-to-KG pipeline.**
     - Develop backend service to ingest PDFs from MinIO, use Tika for parsing, and apply logic to extract semantic triples for storage in Neo4j.
-- [ ] **Implement core IFC-to-KG pipeline.**
+- **Implement core IFC-to-KG pipeline.**
     - Develop backend service to parse IFC files, extract entities and relationships, and map them into the Neo4j graph structure.
 
 *(Link to detailed Phase 2 tasks and milestones)*
 
 ### Phase 3: Intelligence & Interface
 *Focus: Adding the "intelligent" layer and user-facing components.*
-- [ ] **Integrate GraphRAG chat interface with external LLMs.**
+- **Integrate GraphRAG chat interface with external LLMs.**
     - Develop the backend for the chat application, integrating with LLM APIs (e.g., OpenAI, Anthropic) for RAG-based querying.
     - Implement graph traversal and context retrieval logic.
-- [ ] **Develop front-end applications for pipelines.**
+- **Develop front-end applications for pipelines.**
     - Build user interfaces for uploading documents, monitoring pipeline status, and interacting with the GraphRAG chat.
 
 *(Link to detailed Phase 3 tasks and milestones)*
 
 ### Phase 4: Production Readiness
 *Focus: Polishing the system for real-world use.*
-- [ ] **Implement comprehensive documentation.**
+- **Implement comprehensive documentation.**
     - Finalize user guides, API documentation, and operational runbooks.
-- [ ] **Set up CI/CD workflows.**
+- **Set up CI/CD workflows.**
     - Automate testing, building, and deployment processes.
-- [ ] **Performance tuning and security hardening.**
+- **Performance tuning and security hardening.**
     - Optimize database queries and API response times.
     - Conduct security reviews and implement best practices.
 
