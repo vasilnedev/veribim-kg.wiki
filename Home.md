@@ -5,6 +5,7 @@ Welcome to the official wiki for the VeriBIM-KG project. This project aims to bu
 ## Overview
 
 *   [Home](https://github.com/vasilnedev/VeriBIM-KG/wiki)
+*   [Phase 1 Completion](https://github.com/vasilnedev/veribim-kg/releases/tag/Phase-1)
 
 ---
 
